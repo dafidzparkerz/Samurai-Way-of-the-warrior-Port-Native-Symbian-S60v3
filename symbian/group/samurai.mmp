@@ -1,0 +1,44 @@
+// Samurai: Way of the Warrior port for S60 3rd Edition FP2 (Nokia E72)
+TARGET          samurai.exe
+TARGETTYPE      exe
+UID             0x100039CE 0xE0A7B00B
+SECUREID        0xE0A7B00B
+EPOCSTACKSIZE   0x14000
+EPOCHEAPSIZE    0x200000 0x4000000        // 2 MB .. 64 MB
+CAPABILITY      None
+
+LANG            SC
+SOURCEPATH      ..\data
+START RESOURCE  samurai.rss
+HEADER
+TARGETPATH      \resource\apps
+END
+START RESOURCE  samurai_reg.rss
+TARGETPATH      \private\10003a3f\apps
+END
+START BITMAP    samurai_aif.mbm
+TARGETPATH      \resource\apps
+SOURCEPATH      ..\data
+SOURCE          c24 icon.bmp
+SOURCE          8 icon_mask.bmp
+END
+
+SOURCEPATH      ..\src
+SOURCE          sam_s60.cpp slibc.cpp
+// the engine twice: eng_soft here (float in software, every phone), eng_vfp in samvfp.lib (VFP float unit)
+SOURCEPATH      ..\src\eng
+SOURCE          soft_anim.cpp soft_audio.cpp soft_engine.cpp soft_pak.cpp soft_render.cpp soft_umath.cpp
+SOURCE          soft_actor.cpp soft_enemy.cpp soft_gen_load.cpp soft_level.cpp soft_player.cpp soft_ui.cpp soft_api.cpp
+STATICLIBRARY   samvfp.lib
+
+MACRO           RSTATS ENG_FIXED
+USERINCLUDE     ..\src\eng ..\..\src ..\..\src\game
+SYSTEMINCLUDE   ..\inc \epoc32\include
+
+LIBRARY         euser.lib apparc.lib cone.lib eikcore.lib avkon.lib
+LIBRARY         fbscli.lib ws32.lib bitgdi.lib gdi.lib efsrv.lib hal.lib
+LIBRARY         mediaclientaudiostream.lib mediaclientaudio.lib
+
+// software float here (runs everywhere); the VFP copy of the engine comes from samvfp.lib
+ALWAYS_BUILD_AS_ARM
+OPTION          GCCE -O2 -fno-strict-aliasing -fomit-frame-pointer

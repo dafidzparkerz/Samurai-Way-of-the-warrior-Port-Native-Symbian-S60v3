@@ -1,0 +1,22 @@
+# game data: never in the repository
+orig/
+*.ipa
+/data/
+work/
+decomp/
+dist/
+*.sisx
+*.sis
+symbian/data/icon.bmp
+symbian/data/icon_mask.bmp
+symbian/sis/
+# build output
+build/
+pc/out/
+pc/run
+pc/run_*
+tools/fields/obj/
+tools/fields/out/
+tools/c/pvrtc
+__pycache__/
+local.env

@@ -1,0 +1,13 @@
+// The engine's copy for phones with a VFP float unit (namespace eng_vfp), linked into samurai.exe.
+// samurai.mmp builds the other copy (eng_soft, float in software) and picks one at run time.
+TARGET          samvfp.lib
+TARGETTYPE      lib
+SOURCEPATH      ..\src\eng
+SOURCE          vfp_anim.cpp vfp_audio.cpp vfp_engine.cpp vfp_pak.cpp vfp_render.cpp vfp_umath.cpp
+SOURCE          vfp_actor.cpp vfp_enemy.cpp vfp_gen_load.cpp vfp_level.cpp vfp_player.cpp vfp_ui.cpp vfp_api.cpp
+MACRO           RSTATS
+USERINCLUDE     ..\src\eng ..\..\src ..\..\src\game
+SYSTEMINCLUDE   ..\inc \epoc32\include
+ALWAYS_BUILD_AS_ARM
+ARMFPU          vfpv2
+OPTION          GCCE -O2 -fno-strict-aliasing -fomit-frame-pointer -mfpu=vfp -mfloat-abi=softfp
